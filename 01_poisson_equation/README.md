@@ -12,21 +12,21 @@ $$
 
 where:
 
-- $u$ is the unknown scalar field.
-- $f$ is the source term.
-- $\Omega$ is the computational domain.
+- **u** is the unknown scalar field.
+- **f** is the source term.
+- **Omega** is the computational domain.
 
-**Computational domain:** Unit square, $\Omega = [0,1] \times [0,1]$.
+**Computational domain:** Two-dimensional unit square, [0,1] x [0,1].
 
-**Source term:** $f = 1$.
+**Source term:** f = 1.
 
-**Boundary conditions:** Homogeneous Dirichlet conditions, $u = 0$, on all four boundaries.
+**Boundary conditions:** Homogeneous Dirichlet conditions, u = 0, on all four boundaries.
 
 ## 2. Numerical Formulation
 
 The strong form is transformed into a weak (variational) formulation using integration by parts.
 
-The objective is to find a function $u$ belonging to the Sobolev space $H_0^1(\Omega)$, such that:
+The objective is to find a function u belonging to the Sobolev space H0^1(Omega), such that:
 
 $$
 \int_\Omega \nabla u \cdot \nabla v \, d\Omega
@@ -34,9 +34,9 @@ $$
 \int_\Omega f v \, d\Omega
 $$
 
-for every admissible test function $v \in H_0^1(\Omega)$.
+for every admissible test function v belonging to H0^1(Omega).
 
-The space $H_0^1(\Omega)$ consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
+The space H0^1(Omega) consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
 
 The weak formulation reduces the derivative requirement from second derivatives in the strong form to first derivatives, making the problem suitable for finite element discretisation.
 
@@ -54,9 +54,9 @@ $$
 
 where:
 
-- $\mathbf{K}$ is the assembled stiffness matrix.
-- $\mathbf{u}$ is the vector of unknown nodal values.
-- $\mathbf{F}$ is the assembled load vector.
+- **K** is the assembled stiffness matrix.
+- **u** is the vector of unknown nodal values.
+- **F** is the assembled load vector.
 
 ## 4. Implementation
 
@@ -76,7 +76,7 @@ The implementation uses the following components:
 | Parameter | Value |
 |---|---|
 | Domain | 2D unit square |
-| Mesh resolution | 32 × 32 |
+| Mesh resolution | 32 x 32 |
 | Element type | First-order Lagrange (P1) |
 | Source term | 1 |
 | Boundary condition | Homogeneous Dirichlet |
@@ -93,7 +93,7 @@ The implementation completed successfully.
 
 The computed solution exhibits a symmetric distribution, with zero values along the boundaries and a maximum near the centre of the domain.
 
-### Solution visualisation
+### Solution Visualisation
 
 ![Numerical solution of the 2D Poisson equation](results/poisson_solution.png)
 
@@ -129,4 +129,3 @@ This investigation provides practical experience with:
 - Assembling and solving a finite element linear system.
 - Exporting numerical results for post-processing.
 - Visualising finite element solutions using ParaView.
-
