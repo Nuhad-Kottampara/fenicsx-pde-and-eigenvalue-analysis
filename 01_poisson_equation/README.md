@@ -1,8 +1,8 @@
-# 01 — Two-Dimensional Poisson Equation
+# 2D Poisson Equation Using FEniCSx
 
 ## 1. Problem Definition
 
-The first numerical implementation solves the two-dimensional Poisson equation over a unit square domain.
+This investigation implements a two-dimensional Poisson equation using the finite element method (FEM) and the FEniCSx framework.
 
 The governing equation is:
 
@@ -10,37 +10,23 @@ $$
 -\nabla^2 u = f \quad \text{in } \Omega
 $$
 
-The computational domain is:
+where:
 
-$$
-\Omega = [0,1]\times[0,1]
-$$
+- $u$ is the unknown scalar field.
+- $f$ is the source term.
+- $\Omega$ is the computational domain.
 
-The source term is constant:
+**Computational domain:** Unit square, $\Omega = [0,1] \times [0,1]$.
 
-$$
-f=1
-$$
+**Source term:** $f = 1$.
 
-Homogeneous Dirichlet boundary conditions are prescribed on all four boundaries:
-
-$$
-u=0 \quad \text{on } \partial\Omega
-$$
-
-The objective is to obtain the numerical solution over the computational domain using the Finite Element Method.
+**Boundary conditions:** Homogeneous Dirichlet conditions, $u = 0$, on all four boundaries.
 
 ## 2. Numerical Formulation
 
 The strong form is transformed into a weak (variational) formulation using integration by parts.
 
-The objective is to find a function belonging to the following Sobolev space:
-
-$$
-u \in H_0^1(\Omega)
-$$
-
-such that:
+The objective is to find a function $u$ belonging to the Sobolev space $H_0^1(\Omega)$, such that:
 
 $$
 \int_\Omega \nabla u \cdot \nabla v \, d\Omega
@@ -48,13 +34,9 @@ $$
 \int_\Omega f v \, d\Omega
 $$
 
-for every admissible test function:
+for every admissible test function $v \in H_0^1(\Omega)$.
 
-$$
-v \in H_0^1(\Omega)
-$$
-
-Here, the Sobolev space is \(H_0^1(\Omega)\). It consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
+The space $H_0^1(\Omega)$ consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
 
 The weak formulation reduces the derivative requirement from second derivatives in the strong form to first derivatives, making the problem suitable for finite element discretisation.
 
@@ -62,124 +44,89 @@ The weak formulation reduces the derivative requirement from second derivatives 
 
 The computational domain is discretised using a triangular mesh.
 
-The approximate solution is represented using first-order Lagrange basis functions.
+The solution is approximated using first-order Lagrange (P1) finite elements.
 
-The finite element approximation is:
-
-$$
-u_h = \sum_{i=1}^{N} U_i \phi_i
-$$
-
-where:
-
-- $U_i$ represents the unknown nodal coefficients.
-- $\phi_i$ represents the finite element basis functions.
-- $N$ represents the total number of degrees of freedom.
-
-The resulting variational problem produces a linear algebraic system:
+The resulting discrete problem is expressed as a linear system:
 
 $$
-\mathbf{K}\mathbf{U}=\mathbf{b}
+\mathbf{K}\mathbf{u} = \mathbf{F}
 $$
 
 where:
 
 - $\mathbf{K}$ is the assembled stiffness matrix.
-- $\mathbf{U}$ is the vector of unknown nodal coefficients.
-- $\mathbf{b}$ is the assembled load vector.
+- $\mathbf{u}$ is the vector of unknown nodal values.
+- $\mathbf{F}$ is the assembled load vector.
 
-The stiffness matrix and load vector are assembled from the discrete weak formulation.
-
-### Numerical Configuration
-
-| Parameter | Configuration |
-|---|---|
-| Domain | Unit square |
-| Mesh divisions | 32 × 32 |
-| Element type | Triangle |
-| Finite element family | Lagrange |
-| Polynomial degree | 1 |
-| Boundary conditions | Homogeneous Dirichlet |
-| Linear solver | PETSc LU |
 ## 4. Implementation
 
-The numerical problem is implemented in Python using FEniCSx.
+The implementation uses the following components:
 
-| Component | Application |
+| Component | Purpose |
 |---|---|
-| DOLFINx | Mesh generation and finite element operations |
-| UFL | Definition of the variational formulation |
+| DOLFINx | Mesh generation, function spaces and finite element problem |
+| UFL | Variational formulation |
 | Basix | Finite element definitions |
-| PETSc | Linear algebra and system solution |
+| PETSc | Linear system solution |
 | NumPy | Numerical data processing |
-| ParaView | Scientific visualisation |
+| ParaView | Solution visualisation |
 
-The implementation includes:
+### Numerical configuration
 
-1. Computational domain and mesh generation.
-2. Finite element function-space definition.
-3. Boundary identification and Dirichlet condition application.
-4. Construction of trial and test functions.
-5. Definition of the variational bilinear and linear forms.
-6. Assembly and solution of the linear system.
-7. Export of the numerical solution in XDMF format.
+| Parameter | Value |
+|---|---|
+| Domain | 2D unit square |
+| Mesh resolution | 32 × 32 |
+| Element type | First-order Lagrange (P1) |
+| Source term | 1 |
+| Boundary condition | Homogeneous Dirichlet |
+| Linear solver | PETSc with LU preconditioning |
 
 ## 5. Numerical Results
 
-The initial simulation completed successfully.
+The implementation completed successfully.
 
-### Computed Solution Statistics
-
-| Quantity | Value |
+| Quantity | Result |
 |---|---:|
 | Minimum solution value | 0.000000 |
 | Maximum solution value | 0.073615 |
 
-The computed solution exhibits:
+The computed solution exhibits a symmetric distribution, with zero values along the boundaries and a maximum near the centre of the domain.
 
-- Zero values along all four boundaries.
-- A positive solution throughout the interior.
-- A maximum near the centre of the domain.
-- Symmetry about both centre axes.
+### Solution visualisation
 
-### Solution Visualisation
-
-![Two-dimensional Poisson equation solution](results/poisson_solution.png)
-
-The observed solution is consistent with the positive source term and homogeneous Dirichlet boundary conditions.
+![Numerical solution of the 2D Poisson equation](results/poisson_solution.png)
 
 ## 6. Project Files
 
-| File | Description |
-|---|---|
-| `poisson.py` | FEniCSx implementation |
-| `results/poisson_solution.xdmf` | Mesh and solution metadata |
-| `results/poisson_solution.h5` | Numerical solution data |
-| `results/poisson_solution.png` | ParaView visualisation |
+```text
+01_poisson_equation/
+├── README.md
+├── poisson.py
+└── results/
+    ├── poisson_solution.h5
+    ├── poisson_solution.xdmf
+    └── poisson_solution.png
+```
 
 ## 7. Further Numerical Investigations
 
-The initial implementation establishes the basic FEM workflow. The following investigations are planned to evaluate its numerical accuracy and extend the implementation.
+The following investigations are planned:
 
-1. Derivation of an analytical or reference solution.
-2. Mesh refinement and convergence analysis.
-3. Evaluation of discretisation errors.
-4. Comparison of different finite element orders.
-5. Investigation of alternative numerical linear solvers.
-6. Extension to additional partial differential equations.
+- Verification against a manufactured analytical solution.
+- Mesh refinement and convergence analysis.
+- Calculation of L2 and H1 error norms.
+- Extension to convection-diffusion equations.
+- Application of finite element methods to eigenvalue problems.
 
 ## 8. Learning Outcomes
 
-This implementation provides practical experience with:
+This investigation provides practical experience with:
 
-- Mathematical formulation of an elliptic PDE.
-- Transformation from strong to weak formulation.
-- Trial and test functions.
-- Finite element spaces and basis functions.
-- Dirichlet boundary conditions.
-- Numerical solution of an assembled linear system.
-- Scientific post-processing and visualisation.
+- Formulating a partial differential equation in weak form.
+- Defining finite element function spaces.
+- Applying Dirichlet boundary conditions.
+- Assembling and solving a finite element linear system.
+- Exporting numerical results for post-processing.
+- Visualising finite element solutions using ParaView.
 
----
-
-**Status:** Initial implementation completed. Quantitative verification and mesh convergence analysis remain to be investigated.
