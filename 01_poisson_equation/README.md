@@ -54,7 +54,11 @@ $$
 v \in H_0^1(\Omega)
 $$
 
-Here, the Sobolev space is $H_0^1(\Omega)$.
+Here, the Sobolev space is:
+
+$$
+H_0^1(\Omega)
+$$
 
 It consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
 
