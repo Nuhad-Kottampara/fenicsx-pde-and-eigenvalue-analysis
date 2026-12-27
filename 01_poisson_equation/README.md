@@ -54,13 +54,7 @@ $$
 v \in H_0^1(\Omega)
 $$
 
-Here, the Sobolev space is:
-
-$$
-H_0^1(\Omega)
-$$
-
-It consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
+Here, the Sobolev space is \(H_0^1(\Omega)\). It consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
 
 The weak formulation reduces the derivative requirement from second derivatives in the strong form to first derivatives, making the problem suitable for finite element discretisation.
 
