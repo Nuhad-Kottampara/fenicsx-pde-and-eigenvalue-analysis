@@ -23,27 +23,25 @@ The long-term objective is to develop practical experience in numerical PDE solv
 
 | No. | Investigation | Status |
 |---|---|---|
-| 01 | Two-dimensional Poisson equation | Initial implementation completed |
+| 01 | Two-dimensional Poisson equation |Completed |
 | 02 | Heat equation | Planned |
 | 03 | Mesh refinement and convergence | Planned |
 | 04 | Convection–diffusion equation | Planned |
 | 05 | Linear eigenvalue problems | Planned |
 | 06 | Nonlinear eigenvalue problems | Planned |
 
-### 01 — Two-Dimensional Poisson Equation
+## 01 — Two-Dimensional Poisson Equation
 
-Implementation of a Poisson equation over a unit square domain using first-order Lagrange triangular elements.
+Implementation and numerical investigation of the 2D Poisson equation using FEniCSx and first-order Lagrange (P1) triangular elements.
 
-- FEniCSx / DOLFINx implementation.
-- Weak formulation using UFL.
-- Linear system solution using PETSc.
-- Numerical solution visualisation using ParaView.
+The investigation covers:
 
-**Computed maximum:** 0.073615
+- Finite element formulation and implementation.
+- Manufactured solution verification.
+- L² and H¹ error analysis.
+- Mesh refinement and convergence assessment.
 
-[View implementation, mathematical formulation and results](01_poisson_equation/README.md)
-
-![Poisson equation solution](01_poisson_equation/results/poisson_solution.png)
+[Explore the Poisson investigation](01_poisson_equation/README.md)
 
 ## Technology Stack
 
@@ -65,11 +63,18 @@ Implementation of a Poisson equation over a unit square domain using first-order
 fenicsx-pde-and-eigenvalue-analysis/
 │
 ├── 01_poisson_equation/
-│   ├── poisson.py
 │   ├── README.md
-│   └── results/
-│
-├── docs/
+│   │
+│   ├── 01_initial_implementation/
+│   │   ├── README.md
+│   │   ├── poisson.py
+│   │   └── results/
+│   │
+│   └── 02_manufactured_solution/
+│       ├── README.md
+│       ├── manufactured_solution.py
+│       ├── plot_convergence.py
+│       └── results/
 │
 ├── README.md
 └── .gitignore
