@@ -1,10 +1,16 @@
 # 2D Poisson Equation Using FEniCSx
 
-## 1. Problem Definition
+## Overview
 
-This investigation implements a two-dimensional Poisson equation using the finite element method (FEM) and the FEniCSx framework.
+This directory contains a numerical investigation of the two-dimensional Poisson equation using the Finite Element Method (FEM) and the FEniCSx framework.
 
-The governing equation is:
+The objective is to develop a practical understanding of finite element discretisation, variational formulations, numerical solution techniques, solution verification and mesh convergence.
+
+The investigation is organised into individual studies, each addressing a specific aspect of solving and analysing the Poisson equation.
+
+## Governing Equation
+
+The general form of the Poisson equation considered in this investigation is:
 
 ```math
 -\nabla^2 u = f \quad \text{in } \Omega
@@ -16,116 +22,96 @@ where:
 - $f$ is the source term.
 - $\Omega$ is the computational domain.
 
-**Computational domain:** Two-dimensional unit square, $[0,1] \times [0,1]$.
-
-**Source term:** $f = 1$.
-
-**Boundary conditions:** Homogeneous Dirichlet conditions, $u = 0$, on all four boundaries.
-
-## 2. Numerical Formulation
-
-The strong form is transformed into a weak (variational) formulation using integration by parts.
-
-The objective is to find a function $u$ belonging to the Sobolev space $H_0^1(\Omega)$, such that:
+The computational domain is a two-dimensional unit square:
 
 ```math
-\int_\Omega \nabla u \cdot \nabla v \, d\Omega
-=
-\int_\Omega f v \, d\Omega
+\Omega = [0,1] \times [0,1]
 ```
 
-for every admissible test function $v \in H_0^1(\Omega)$.
-
-The space $H_0^1(\Omega)$ consists of functions with square-integrable first derivatives and zero boundary values, understood in the trace sense.
-
-The weak formulation reduces the derivative requirement from second derivatives in the strong form to first derivatives, making the problem suitable for finite element discretisation.
-
-## 3. Finite Element Discretisation
-
-The computational domain is discretised using a triangular mesh.
-
-The solution is approximated using first-order Lagrange (P1) finite elements.
-
-The resulting discrete problem is expressed as a linear system:
+Homogeneous Dirichlet boundary conditions are considered:
 
 ```math
-\mathbf{K}\mathbf{u} = \mathbf{F}
+u = 0 \quad \text{on } \partial\Omega
 ```
 
-where:
+The specific source terms and analytical solutions depend on the individual numerical study.
 
-- $\mathbf{K}$ is the assembled stiffness matrix.
-- $\mathbf{u}$ is the vector of unknown nodal values.
-- $\mathbf{F}$ is the assembled load vector.
+## Numerical Methodology
 
-## 4. Implementation
+The Poisson equation is formulated and solved using the finite element method.
 
-The implementation uses the following components:
+The general numerical workflow consists of:
+
+1. Defining the computational domain and mesh.
+2. Constructing the finite element function space.
+3. Applying the prescribed boundary conditions.
+4. Deriving the weak variational formulation.
+5. Assembling the discrete finite element system.
+6. Solving the resulting linear system.
+7. Evaluating numerical accuracy and convergence.
+8. Exporting and visualising computational results.
+
+First-order Lagrange (P1) triangular elements are used in the initial implementation.
+
+## Software and Technologies
 
 | Component | Purpose |
 |---|---|
-| DOLFINx | Mesh generation, function spaces and finite element problem |
+| Python | Numerical implementation |
+| FEniCSx / DOLFINx | Finite element framework |
 | UFL | Variational formulation |
 | Basix | Finite element definitions |
-| PETSc | Linear system solution |
+| PETSc | Linear algebra and solver operations |
 | NumPy | Numerical data processing |
-| ParaView | Solution visualisation |
+| Matplotlib | Numerical plotting and convergence visualisation |
+| ParaView | Visualisation of finite element solutions |
+| Git / GitHub | Version control and project documentation |
 
-### Numerical configuration
+## Investigation Structure
 
-| Parameter | Value |
-|---|---|
-| Domain | 2D unit square |
-| Mesh resolution | 32 × 32 |
-| Element type | First-order Lagrange (P1) |
-| Source term | 1 |
-| Boundary condition | Homogeneous Dirichlet |
-| Linear solver | PETSc with LU preconditioning |
-
-## 5. Numerical Results
-
-The implementation completed successfully.
-
-| Quantity | Result |
-|---|---:|
-| Minimum solution value | 0.000000 |
-| Maximum solution value | 0.073615 |
-
-The computed solution exhibits a symmetric distribution, with zero values along the boundaries and a maximum near the centre of the domain.
-
-### Solution Visualisation
-
-![Numerical solution of the 2D Poisson equation](results/poisson_solution.png)
-
-## 6. Project Files
+The numerical investigation is organised into separate directories:
 
 ```text
 01_poisson_equation/
+│
 ├── README.md
-├── poisson.py
-└── results/
-    ├── poisson_solution.h5
-    ├── poisson_solution.xdmf
-    └── poisson_solution.png
+│
+├── 01_initial_implementation/
+│   ├── README.md
+│   ├── poisson.py
+│   └── results/
+│       ├── poisson_solution.h5
+│       ├── poisson_solution.xdmf
+│       └── poisson_solution.png
+│
+└── 02_manufactured_solution/
+    ├── README.md
+    ├── manufactured_solution.py
+    ├── plot_convergence.py
+    └── results/
+        ├── l2_convergence.png
+        └── h1_seminorm_convergence.png
 ```
 
-## 7. Further Numerical Investigations
+Each study contains its own implementation, documentation and relevant numerical results.
 
-The following investigations are planned:
+## Numerical Verification and Analysis
 
-- Verification against a manufactured analytical solution.
-- Mesh refinement and convergence analysis.
-- Calculation of L2 and H1 error norms.
-- Extension to convection-diffusion equations.
-- Application of finite element methods to eigenvalue problems.
+Numerical verification is an important part of this investigation.
 
-## 8. Learning Outcomes
+Where an analytical solution is available, the numerical solution can be compared against it to quantify discretisation errors.
 
-This investigation provides practical experience with:
+The following error measures are relevant:
 
-- Formulating a partial differential equation in weak form.
-- Defining finite element function spaces.
-- Applying Dirichlet boundary conditions.
-- Assembling and solving a finite element linear system.
-- Exporting numerical results for post-processing.
-- Visualising finite element solutions using ParaView.
+- **L² error:** Measures the difference between the numerical and analytical solution.
+- **H¹ seminorm error:** Measures the difference between their spatial gradients.
+
+Mesh refinement is used to investigate how numerical errors change as the characteristic mesh size decreases.
+
+For sufficiently smooth solutions and suitable meshes, first-order Lagrange finite elements are expected to exhibit second-order convergence in the L² norm and first-order convergence in the H¹ seminorm.
+
+## Scope
+
+This investigation provides a foundation for understanding finite element methods and their application to partial differential equations.
+
+The numerical methods, implementation techniques and verification procedures developed here provide a basis for subsequent investigations involving more complex PDEs, coupled physical phenomena and eigenvalue problems.
